@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do you love me?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to bottom, #cce7ff, #fff0f6);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* المطر */
+.rain {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: #9ecfff;
+  opacity: 0.7;
+  top: -20px;
+  animation: fall 1s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(250px); }
+}
+
+/* محتوى الصفحة في الوسط */
+.container {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.question {
+  font-size: 3rem;
+  margin-bottom: 2.5rem;
+  color: #ff4f9a;
+}
+
+/* الأزرار */
+.buttons {
+  position: relative;
+  width: 420px;
+  height: 220px;
+  margin: auto;
+}
+
+.choice {
+  position: absolute;
+  width: 110px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: 40px;
+  user-select: none;
+  cursor: pointer;
+}
+
+/* YES */
+.yes {
+  background: #ff4f9a;
+  color: white;
+  left: 40px;
+  top: 80px;
+  box-shadow: 0 4px 15px rgba(255, 79, 154, 0.5);
+}
+
+/* NO */
+.no {
+  background: #e0e0e0;
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* رسالة المكر */
+.tease {
+  position: absolute;
+  font-size: 0.95rem;
+  color: #ff4f9a;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fade 1.2s ease;
+}
+
+@keyframes fade {
+  0% { opacity: 0; transform: translateY(5px); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-5px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="question">Do you love me? 💕</div>
+
+  <div class="buttons">
+    <div class="choice yes" onclick="showLove()">Yes</div>
+    <div class="choice no" id="noBtn">No</div>
+  </div>
+</div>
+
+<script>
+// ------------ المطر (يتساقط في كامل الصفحة) ------------
+for(let i=0; i<100; i++){
+  const drop = document.createElement('div');
+  drop.className = 'rain';
+  drop.style.left = Math.random()*window.innerWidth + 'px';
+  drop.style.animationDuration = (0.5 + Math.random()*1) + 's';
+  drop.style.height = (10 + Math.random()*15) + 'px';
+  document.body.appendChild(drop);
+}
+
+// ------------ أزرار ------------
+const noBtn = document.getElementById("noBtn");
+const box = document.querySelector(".buttons");
+
+const messages = [
+  "Nice try 😏",
+  "Almost 😉",
+  "Not today 😄",
+  "You know the answer 💕",
+  "Still trying? 😌"
+];
+
+// مكان ابتدائي ثابت
+noBtn.style.left = "260px";
+noBtn.style.top = "80px";
+
+function moveNo() {
+  const maxX = box.offsetWidth - noBtn.offsetWidth;
+  const maxY = box.offsetHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  showTease(x, y);
+}
+
+// رسالة بجانب الزر
+function showTease(x, y) {
+  const msg = messages[Math.floor(Math.random() * messages.length)];
+  const tease = document.createElement("div");
+  tease.className = "tease";
+  tease.innerText = msg;
+
+  tease.style.left = (x + 120) + "px";
+  tease.style.top = (y - 10) + "px";
+
+  box.appendChild(tease);
+
+  setTimeout(() => tease.remove(), 1200);
+}
+
+// مستحيل ينضغط
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("mousedown", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// رسالة زر Yes
+function showLove() {
+  alert("I knew it 💖\nYou just made my heart smile 😍");
+}
+</script>
+
+</body>
+</html>
